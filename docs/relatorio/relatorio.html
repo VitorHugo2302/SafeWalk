@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>SafeWalk — Relatório do Projeto</title>
+<style>
+  :root{
+    --tinta:#1a2230;
+    --cinza:#5b6472;
+    --linha:#d9dee6;
+    --verde:#1f9d57;
+    --verde-claro:#eaf6ef;
+    --vermelho:#d23b3b;
+    --azul:#2b5fb0;
+    --fundo-codigo:#f4f6f9;
+  }
+  @page{
+    size:A4;
+    margin:22mm 18mm 20mm 18mm;
+    @bottom-center{ content:counter(page); }
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Segoe UI",Calibri,Arial,sans-serif;
+    color:var(--tinta);
+    font-size:10.6pt;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{ color:var(--tinta); line-height:1.25; }
+  h2{
+    font-size:16pt;
+    margin:0 0 10px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--verde);
+  }
+  h3{ font-size:12.5pt; margin:18px 0 6px; color:#243049; }
+  h4{ font-size:11pt; margin:14px 0 4px; color:#33405a; }
+  p{ margin:0 0 9px; text-align:justify; }
+  ul,ol{ margin:0 0 9px; padding-left:20px; }
+  li{ margin:3px 0; }
+  code{
+    font-family:"Consolas","Courier New",monospace;
+    font-size:9.3pt;
+    background:var(--fundo-codigo);
+    padding:1px 4px;
+    border-radius:3px;
+  }
+  pre{
+    font-family:"Consolas","Courier New",monospace;
+    font-size:8.9pt;
+    line-height:1.4;
+    background:var(--fundo-codigo);
+    border:1px solid var(--linha);
+    border-left:3px solid var(--azul);
+    border-radius:4px;
+    padding:11px 13px;
+    overflow:hidden;
+    white-space:pre-wrap;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0 14px;
+    font-size:9.6pt;
+  }
+  th,td{
+    border:1px solid var(--linha);
+    padding:5px 8px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th{ background:#eef1f5; font-weight:600; }
+  tr:nth-child(even) td{ background:#fafbfc; }
+
+  /* ---------- CAPA ---------- */
+  .capa{
+    height:253mm;
+    display:flex;
+    flex-direction:column;
+    page-break-after:always;
+  }
+  .capa .topo{ font-size:11pt; color:var(--cinza); letter-spacing:.5px; }
+  .capa .miolo{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .marca{
+    display:inline-flex; align-items:center; gap:12px; margin-bottom:26px;
+  }
+  .marca .pin{
+    width:46px; height:46px; border-radius:50% 50% 50% 4px;
+    background:var(--verde); transform:rotate(-45deg);
+    box-shadow:0 4px 10px rgba(31,157,87,.35);
+  }
+  .marca .nome{ font-size:34pt; font-weight:700; letter-spacing:-1px; }
+  .capa h1{
+    font-size:27pt; margin:0 0 10px; line-height:1.15; color:var(--tinta);
+  }
+  .capa .sub{ font-size:13pt; color:var(--cinza); margin-bottom:34px; max-width:150mm; }
+  .capa .faixa{
+    border-top:2px solid var(--verde);
+    border-bottom:2px solid var(--verde);
+    padding:16px 0; margin-top:6px;
+  }
+  .capa .faixa .linha{ display:flex; margin:4px 0; }
+  .capa .faixa .rot{ width:52mm; color:var(--cinza); font-size:10pt; }
+  .capa .faixa .val{ font-weight:600; font-size:10.5pt; }
+  .capa .rodape-capa{ color:var(--cinza); font-size:10pt; }
+
+  .nova-pagina{ page-break-before:always; }
+  .nao-quebra{ page-break-inside:avoid; }
+
+  .destaque{
+    background:var(--verde-claro);
+    border:1px solid #bfe3cd;
+    border-left:4px solid var(--verde);
+    border-radius:5px;
+    padding:10px 14px;
+    margin:10px 0 14px;
+  }
+  .destaque strong{ color:#157a43; }
+
+  .grade{ display:flex; gap:12px; flex-wrap:wrap; margin:6px 0 12px; }
+  .cartao{
+    flex:1 1 44%;
+    border:1px solid var(--linha); border-radius:6px; padding:10px 12px;
+  }
+  .cartao .t{ font-weight:700; margin-bottom:3px; color:#243049; }
+  .cartao .d{ font-size:9.5pt; color:var(--cinza); }
+
+  .badge{
+    display:inline-block; padding:1px 7px; border-radius:10px;
+    font-size:8.6pt; font-weight:600; color:#fff;
+  }
+  .b-alta{ background:var(--vermelho); }
+  .b-media{ background:#e08a1e; }
+  .b-baixa{ background:#6b7280; }
+  .b-ok{ background:var(--verde); }
+
+  .sumario ol{ list-style:none; padding:0; counter-reset:s; }
+  .sumario li{
+    counter-increment:s; display:flex; justify-content:space-between;
+    border-bottom:1px dotted var(--linha); padding:5px 0;
+  }
+  .sumario li::before{ content:counter(s) ".  "; font-weight:700; color:var(--verde); margin-right:6px; }
+  .sumario .tt{ flex:1; }
+
+  .diagrama{
+    font-family:"Consolas","Courier New",monospace;
+    font-size:8.4pt; line-height:1.35;
+    background:#fbfcfd; border:1px solid var(--linha); border-radius:5px;
+    padding:12px; white-space:pre;
+  }
+  .rodape-doc{ margin-top:26px; padding-top:10px; border-top:1px solid var(--linha);
+    color:var(--cinza); font-size:9pt; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<section class="capa">
+  <div class="topo">Faculdade — Curso de Engenharia / Sistemas de Informação &nbsp;·&nbsp; Disciplina de Gestão e Qualidade de Software</div>
+  <div class="miolo">
+    <div class="marca">
+      <div class="pin"></div>
+      <div class="nome">SafeWalk</div>
+    </div>
+    <h1>Plataforma de rotas seguras para pedestres</h1>
+    <div class="sub">Relatório do projeto — concepção, arquitetura, regras de negócio, funcionalidades e processo de desenvolvimento.</div>
+
+    <div class="faixa">
+      <div class="linha"><div class="rot">Equipe</div><div class="val">Vitor Hugo · Tiago Lucas · Arthur Silva · Helder</div></div>
+      <div class="linha"><div class="rot">Repositório</div><div class="val">github.com/VitorHugo2302/SafeWalk</div></div>
+      <div class="linha"><div class="rot">Tecnologia</div><div class="val">Java 17 · Spring Boot · Leaflet / OpenStreetMap</div></div>
+      <div class="linha"><div class="rot">Entrega</div><div class="val">Novembro de 2026</div></div>
+    </div>
+  </div>
+  <div class="rodape-capa">SafeWalk — Relatório técnico do projeto · versão 0.1.0</div>
+</section>
+
+<!-- ============ SUMÁRIO + RESUMO ============ -->
+<section>
+  <h2>Sumário</h2>
+  <div class="sumario">
+    <ol>
+      <li><span class="tt">Resumo executivo</span></li>
+      <li><span class="tt">O problema e o público-alvo</span></li>
+      <li><span class="tt">Visão do produto e objetivos</span></li>
+      <li><span class="tt">Requisitos funcionais</span></li>
+      <li><span class="tt">Requisitos não funcionais</span></li>
+      <li><span class="tt">Arquitetura em camadas</span></li>
+      <li><span class="tt">Regra de negócio: índice de segurança</span></li>
+      <li><span class="tt">Funcionalidades entregues</span></li>
+      <li><span class="tt">Tecnologias utilizadas</span></li>
+      <li><span class="tt">Processo de desenvolvimento e sprints</span></li>
+      <li><span class="tt">Qualidade e plano de testes</span></li>
+      <li><span class="tt">Como executar</span></li>
+      <li><span class="tt">Equipe e divisão de papéis</span></li>
+      <li><span class="tt">Conclusão e próximos passos</span></li>
+    </ol>
+  </div>
+
+  <h2 style="margin-top:22px">1. Resumo executivo</h2>
+  <p>O <strong>SafeWalk</strong> é uma plataforma web que ajuda pedestres a escolher trajetos a pé mais seguros. Aplicativos de rota tradicionais otimizam distância e tempo, mas não respondem à pergunta que mais importa para quem anda a pé, principalmente à noite: <em>qual caminho é mais seguro?</em> O SafeWalk cruza mapas interativos (OpenStreetMap) com ocorrências reportadas pela própria comunidade e calcula, para cada rota, um índice de segurança classificado de A a E.</p>
+  <p>O sistema foi construído em <strong>Java 17</strong> sobre o framework <strong>Spring Boot</strong>, com uma arquitetura em camadas (domínio, serviço, infraestrutura, interface de console e interface web). São <strong>33 classes autorais</strong> distribuídas em cinco pacotes. O front-end usa <strong>Leaflet</strong> para o mapa, <strong>Nominatim</strong> para busca de endereços e <strong>OSRM</strong> para o traçado de rotas a pé — todos serviços abertos, sem nenhuma chave de API paga.</p>
+  <div class="destaque">
+    <strong>Diferencial central:</strong> além de avaliar a segurança das rotas, o SafeWalk recalcula automaticamente o trajeto para desviar de pontos de risco reportados e oferece um botão de emergência (SOS) que simula o envio da localização a um contato de confiança e o acionamento da polícia.
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="nova-pagina">
+  <h2>2. O problema e o público-alvo</h2>
+  <h3>2.1 O problema</h3>
+  <ul>
+    <li>Pedestres não têm uma forma simples de comparar o risco entre dois caminhos antes de sair andando.</li>
+    <li>As informações sobre assaltos, iluminação ruim e acidentes ficam espalhadas em redes sociais e grupos de bairro, sem qualquer padronização e sem estarem no mapa.</li>
+    <li>Aplicativos como Google Maps e Waze otimizam distância e tempo — nunca segurança.</li>
+  </ul>
+  <p>O resultado é que quem anda a pé toma decisão no escuro, muitas vezes literalmente.</p>
+
+  <h3>2.2 Público-alvo</h3>
+  <p>Estudantes e trabalhadores que se deslocam a pé em áreas urbanas, moradores de bairros com histórico de ocorrências e profissionais que caminham longas distâncias durante o dia, como entregadores.</p>
+
+  <h3>2.3 Personas</h3>
+  <div class="grade">
+    <div class="cartao"><div class="t">Ana — universitária, 21</div><div class="d">Volta da faculdade à noite e quer evitar ruas sem iluminação.</div></div>
+    <div class="cartao"><div class="t">Carlos — bancário, 34</div><div class="d">Mora longe do metrô e troca o caminho conforme o horário.</div></div>
+    <div class="cartao"><div class="t">Dona Lúcia — aposentada, 68</div><div class="d">Procura trajetos com menos tráfego pesado e calçadas em bom estado.</div></div>
+  </div>
+</section>
+
+<!-- ============ VISÃO ============ -->
+<section>
+  <h2>3. Visão do produto e objetivos</h2>
+  <p>SafeWalk é uma plataforma web que permite ao usuário visualizar o nível de segurança de uma rota antes de sair de casa e escolher caminhos melhores, a partir de dados coletados pela própria comunidade.</p>
+
+  <h3>3.1 Objetivos</h3>
+  <ol>
+    <li>Permitir que o usuário cadastre, visualize e avalie rotas a pé.</li>
+    <li>Agregar ocorrências georreferenciadas e calcular um índice de segurança por rota.</li>
+    <li>Oferecer busca por endereço e cálculo automático de rota a pé usando dados abertos.</li>
+  </ol>
+
+  <h3>3.2 Métricas de sucesso</h3>
+  <ul>
+    <li>Usuário consegue cadastrar uma rota e ver seu índice em menos de 2 minutos.</li>
+    <li>100% das rotas cadastradas possuem índice calculado e classificado (A..E).</li>
+    <li>Zero dependência de serviços pagos — sem Google Maps API, sem conta externa.</li>
+  </ul>
+
+  <h3>3.3 Diferenciais</h3>
+  <ul>
+    <li>Dados coletados pela própria comunidade — não dependem de polícia ou mídia.</li>
+    <li>O índice considera a <strong>recência</strong> da ocorrência: o peso cai com o tempo.</li>
+    <li>Multiplicador por horário noturno — a mesma rota vale mais ou menos à noite.</li>
+    <li>Totalmente gratuito, sem chave de API externa.</li>
+  </ul>
+
+  <h3>3.4 Fora do escopo (por ora)</h3>
+  <p>Push notifications e alertas em tempo real, aplicativo nativo mobile, moderação automática por IA, integração com órgãos públicos e rotas em transporte público ou carro — o foco é exclusivamente o deslocamento a pé.</p>
+</section>
+
+<!-- ============ RF ============ -->
+<section class="nova-pagina">
+  <h2>4. Requisitos funcionais</h2>
+  <p>Descrevem <strong>o que</strong> o sistema deve fazer. A prioridade indica o impacto no MVP: <span class="badge b-alta">Alta</span> bloqueia o MVP, <span class="badge b-media">Média</span> é necessária mas pode esperar e <span class="badge b-baixa">Baixa</span> é desejável.</p>
+  <table>
+    <thead><tr><th style="width:52px">ID</th><th>Requisito</th><th style="width:70px">Prioridade</th></tr></thead>
+    <tbody>
+      <tr><td>RF01</td><td>Cadastro de usuário (login único, senha ≥ 4, hash SHA-256)</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF02</td><td>Login com mensagem genérica em caso de falha</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF03</td><td>Logout e encerramento de sessão</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF04</td><td>Cadastro de rota com nome, horário e um ou mais trechos</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF05</td><td>Listagem e busca de rotas por nome (case-insensitive)</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF06</td><td>Exclusão de rota com validação de permissão (dono/moderador)</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF07</td><td>Registro de ocorrência por trecho com tipo, data e descrição</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF08</td><td>Listagem e filtro de ocorrências por tipo e período</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF09</td><td>Exclusão de ocorrência (autor ou moderador)</td><td><span class="badge b-media">Média</span></td></tr>
+      <tr><td>RF10</td><td>Cálculo do índice de segurança (0..100) e classificação A..E</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF11</td><td>Visualização de rotas e ocorrências em mapa interativo</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF12</td><td>Obtenção e exibição da localização atual do usuário</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF13</td><td>Busca de endereço por texto livre (Nominatim)</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF14</td><td>Traçado automático de rota a pé pelas ruas (OSRM)</td><td><span class="badge b-alta">Alta</span></td></tr>
+      <tr><td>RF15</td><td>Relatório de contagem de ocorrências por tipo com filtro de período</td><td><span class="badge b-media">Média</span></td></tr>
+      <tr><td>RF16</td><td>Exportação das ocorrências em CSV</td><td><span class="badge b-baixa">Baixa</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ RNF ============ -->
+<section>
+  <h2>5. Requisitos não funcionais</h2>
+  <p>Descrevem <strong>como</strong> o sistema deve se comportar — qualidade, restrições e padrões, organizados pelas categorias da ISO/IEC 25010.</p>
+  <table>
+    <thead><tr><th style="width:120px">Categoria</th><th>Requisito</th></tr></thead>
+    <tbody>
+      <tr><td>Segurança</td><td>Senhas apenas em hash; isolamento de sessão HTTP por usuário; validação de permissão em operações sensíveis.</td></tr>
+      <tr><td>Usabilidade</td><td>Qualquer funcionalidade acessível em até 2 cliques; idioma pt-BR; feedback visual em até 2 segundos.</td></tr>
+      <tr><td>Desempenho</td><td>Operações básicas em até 2 s (100 rotas / 500 ocorrências); build em menos de 60 s; jar sobe em menos de 10 s.</td></tr>
+      <tr><td>Portabilidade</td><td>Roda em Windows, Linux e macOS com JDK 17; zero dependência externa paga; compatível com Chrome, Firefox e Edge.</td></tr>
+      <tr><td>Confiabilidade</td><td>Persistência durável em CSV sobrevivendo a reinicializações; erros de entrada tratados sem derrubar a aplicação.</td></tr>
+      <tr><td>Manutenibilidade</td><td>Arquitetura em 4+ camadas sem ciclos; Conventional Commits; mínimo de 10 classes autorais.</td></tr>
+      <tr><td>Testabilidade</td><td>Cobertura ≥ 80% em <code>domain</code> e <code>service</code>; JUnit 5 em menos de 30 s; mínimo de 5 cenários BDD.</td></tr>
+      <tr><td>Documentação</td><td>README atualizado a cada mudança visível; rastreabilidade via issue + pull request.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ ARQUITETURA ============ -->
+<section class="nova-pagina">
+  <h2>6. Arquitetura em camadas</h2>
+  <p>O projeto segue uma arquitetura em camadas com separação clara de responsabilidades. Cada camada depende apenas de camadas mais internas, nunca o inverso. Isso garante que mudanças de interface (console → web) ou de persistência (arquivo → banco) não afetem as regras de negócio.</p>
+
+  <div class="diagrama">┌──────────────────────────────────────────────┐
+│  ui / web   (console e Spring Boot)          │
+│  conhece: service                            │
+└──────────────┬───────────────────────────────┘
+               ▼
+┌──────────────────────────────────────────────┐
+│  service    (casos de uso)                   │
+│  conhece: domain, infra (por interface)      │
+└──────────────┬───────────────────────────────┘
+               ▼
+┌──────────────────────────────────────────────┐
+│  infra      (persistência em CSV)            │
+│  conhece: domain                             │
+└──────────────┬───────────────────────────────┘
+               ▼
+┌──────────────────────────────────────────────┐
+│  domain     (entidades, enums, regras puras) │
+│  não conhece nenhuma outra camada            │
+└──────────────────────────────────────────────┘</div>
+
+  <h3>6.1 Pacotes</h3>
+  <table>
+    <thead><tr><th style="width:130px">Pacote</th><th>Responsabilidade</th><th>Exemplos</th></tr></thead>
+    <tbody>
+      <tr><td><code>domain</code></td><td>Entidades, enums e regras invariantes</td><td>Usuario, Rota, Trecho, Ocorrencia, IndiceSeguranca, TipoOcorrencia</td></tr>
+      <tr><td><code>service</code></td><td>Casos de uso e orquestração</td><td>AutenticacaoService, RotaService, OcorrenciaService, CalculadoraIndice</td></tr>
+      <tr><td><code>infra</code></td><td>Persistência e adaptadores externos</td><td>UsuarioRepository (interface) + UsuarioRepositoryArquivo</td></tr>
+      <tr><td><code>ui</code></td><td>Interface de console (modo alternativo)</td><td>MenuPrincipal, MenuRota, MenuOcorrencia</td></tr>
+      <tr><td><code>web</code></td><td>Spring Boot: controllers REST, DTOs e config</td><td>WebApp, AuthController, RotaController, OcorrenciaController</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Padrões aplicados</h3>
+  <ul>
+    <li><strong>Repository Pattern:</strong> cada repositório é uma interface com uma implementação em CSV, permitindo trocar o backend de persistência sem alterar o serviço.</li>
+    <li><strong>Inversão de dependência:</strong> os serviços recebem as interfaces de <code>infra</code> por construtor, nunca as implementações concretas.</li>
+    <li><strong>Entidade com construtor validante:</strong> campos imutáveis sempre que possível e validação no momento da construção.</li>
+    <li><strong>Hashing de senha:</strong> o <code>AutenticacaoService</code> nunca armazena senha em texto puro — aplica SHA-256 na entrada.</li>
+  </ul>
+
+  <h3>6.3 Decisões de arquitetura (ADRs)</h3>
+  <table>
+    <thead><tr><th style="width:70px">ADR</th><th>Decisão</th><th>Consequência</th></tr></thead>
+    <tbody>
+      <tr><td>ADR-001</td><td>Persistência em arquivos CSV em <code>./dados/</code></td><td>Zero setup para rodar; migração futura para SQLite mantendo a interface Repository.</td></tr>
+      <tr><td>ADR-002</td><td>Interface de console no primeiro momento</td><td>Entrega de valor barata e testável; interface web adicionada em sprint posterior.</td></tr>
+      <tr><td>ADR-003</td><td>Hash SHA-256 sem salt na Sprint 0</td><td>Suficiente para o escopo acadêmico; troca por BCrypt/Argon2 registrada como dívida técnica.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ REGRA DE NEGÓCIO ============ -->
+<section class="nova-pagina">
+  <h2>7. Regra de negócio: índice de segurança</h2>
+  <p>A regra de negócio não-trivial do projeto é o cálculo do índice de segurança de uma rota, implementado em <code>service/CalculadoraIndice</code>. Ele não é uma soma simples de ocorrências: combina quatro fatores que interagem entre si.</p>
+
+  <h3>7.1 Fatores combinados</h3>
+  <ol>
+    <li><strong>Peso base por tipo:</strong> cada tipo de ocorrência tem um peso diferente. Assalto pesa mais que agressão, que pesa mais que furto, acidente, iluminação ruim e via deteriorada, nessa ordem.</li>
+    <li><strong>Decaimento temporal:</strong> uma ocorrência perde relevância com o tempo. O fator é <code>max(0,15; 1 − dias/730)</code> — uma ocorrência de dois anos atrás pesa apenas 15% do valor original.</li>
+    <li><strong>Densidade por quilômetro:</strong> o peso acumulado é dividido pela distância total da rota, de modo que rotas longas não sejam punidas injustamente por conterem mais trechos.</li>
+    <li><strong>Multiplicador noturno:</strong> se a rota é percorrida entre 19h e 6h, a densidade de risco é multiplicada por 1,3 — a mesma rua é mais perigosa à noite.</li>
+  </ol>
+
+  <h3>7.2 Normalização e classificação</h3>
+  <p>O resultado é normalizado em um score de 0 a 100 (<code>100 − min(100; densidade × 4)</code>) e convertido em uma classificação de fácil leitura:</p>
+  <table>
+    <thead><tr><th>Faixa</th><th>Score</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>≥ 85</td><td>Muito segura</td></tr>
+      <tr><td><strong>B</strong></td><td>70 – 84</td><td>Segura</td></tr>
+      <tr><td><strong>C</strong></td><td>50 – 69</td><td>Atenção</td></tr>
+      <tr><td><strong>D</strong></td><td>30 – 49</td><td>Arriscada</td></tr>
+      <tr><td><strong>E</strong></td><td>&lt; 30</td><td>Evitar</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 Implementação</h3>
+  <pre>public IndiceSeguranca calcular(Rota rota, List&lt;Ocorrencia&gt; todas) {
+    double distancia = rota.distanciaTotal();
+    if (distancia &lt;= 0) return new IndiceSeguranca(50);
+
+    double pesoAcumulado = 0;
+    LocalDate hoje = LocalDate.now();
+
+    for (Trecho t : rota.getTrechos()) {
+        for (Ocorrencia o : todas) {
+            if (!o.getTrechoId().equals(t.getId())) continue;
+            double peso = o.getTipo().getPesoBase();
+            long dias = ChronoUnit.DAYS.between(o.getData(), hoje);
+            double decay = Math.max(0.15, 1.0 - (dias / 730.0));
+            pesoAcumulado += peso * decay;
+        }
+    }
+
+    double densidade = pesoAcumulado / distancia;
+    if (rota.ehNoturna()) densidade *= 1.3;
+
+    double score = 100 - Math.min(100, densidade * 4.0);
+    return new IndiceSeguranca(score);
+}</pre>
+
+  <div class="destaque">
+    No front-end, a mesma lógica orienta a <strong>navegação</strong>: ao traçar uma rota, o sistema avalia a proximidade das ocorrências ao trajeto (distância ponto-a-polilinha) e, quando identifica um ponto de risco no caminho, gera automaticamente rotas alternativas que o contornam, validando que o desvio realmente se afasta da área de influência.
+  </div>
+</section>
+
+<!-- ============ FUNCIONALIDADES ============ -->
+<section class="nova-pagina">
+  <h2>8. Funcionalidades entregues</h2>
+  <p>O sistema oferece ao usuário as seguintes funcionalidades observáveis:</p>
+  <ol>
+    <li><strong>Cadastro e login</strong> com senha protegida por SHA-256 e sessão HTTP.</li>
+    <li><strong>Mapa interativo</strong> em tela cheia com a localização atual do usuário por GPS.</li>
+    <li><strong>Busca de destino</strong> por texto com sugestões de endereço em tempo real.</li>
+    <li><strong>Traçado de rotas a pé</strong> pelas ruas reais, com distância e tempo estimado.</li>
+    <li><strong>Avaliação de segurança</strong> de cada rota, com nota de A a E exibida nos cartões.</li>
+    <li><strong>Registro de ocorrência</strong> clicando em qualquer ponto do mapa, com tipo, data e descrição.</li>
+    <li><strong>Desvio automático:</strong> ao registrar uma ocorrência no caminho, o sistema recalcula a rota contornando o ponto de risco.</li>
+    <li><strong>Relatório</strong> de contagem de ocorrências por tipo com filtro de período e exportação em CSV.</li>
+    <li><strong>Botão de emergência (SOS):</strong> simula o envio da localização ao contato de confiança e o acionamento da polícia, para demonstração em sala.</li>
+  </ol>
+  <p>A camada de console original foi preservada como modo de execução alternativo, oferecendo os mesmos casos de uso por menus de texto.</p>
+</section>
+
+<!-- ============ TECNOLOGIAS ============ -->
+<section>
+  <h2>9. Tecnologias utilizadas</h2>
+  <table>
+    <thead><tr><th style="width:150px">Tecnologia</th><th>Papel no projeto</th></tr></thead>
+    <tbody>
+      <tr><td>Java 17</td><td>Linguagem principal de toda a aplicação.</td></tr>
+      <tr><td>Maven</td><td>Build, gestão de dependências e empacotamento do jar executável.</td></tr>
+      <tr><td>Spring Boot</td><td>Servidor web embarcado, controllers REST e injeção de dependência.</td></tr>
+      <tr><td>Leaflet 1.9.4</td><td>Renderização do mapa interativo sobre tiles do OpenStreetMap.</td></tr>
+      <tr><td>OpenStreetMap</td><td>Base cartográfica aberta, sem chave de API e sem custo.</td></tr>
+      <tr><td>Nominatim</td><td>Geocodificação: busca de endereço por texto e autocomplete.</td></tr>
+      <tr><td>OSRM</td><td>Roteamento a pé real pelas ruas, com rotas alternativas.</td></tr>
+      <tr><td>HTML / CSS / JS puro</td><td>Front-end sem framework, servido como conteúdo estático.</td></tr>
+      <tr><td>Arquivos CSV</td><td>Persistência durável em disco no diretório <code>dados/</code>.</td></tr>
+      <tr><td>Git / GitHub</td><td>Versionamento, histórico incremental e revisão por pull request.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ PROCESSO ============ -->
+<section class="nova-pagina">
+  <h2>10. Processo de desenvolvimento e sprints</h2>
+  <p>O desenvolvimento foi organizado em sprints incrementais, cada uma entregando um conjunto coeso de histórias de usuário. O backlog reúne 20 histórias organizadas em seis épicos.</p>
+
+  <h3>10.1 Mapa de sprints</h3>
+  <table>
+    <thead><tr><th style="width:60px">Sprint</th><th>Tema</th><th>Histórias</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Setup e autenticação</td><td>Cadastro, login e logout</td></tr>
+      <tr><td>1</td><td>CRUD de rotas</td><td>Cadastro, listagem, busca e exclusão de rotas</td></tr>
+      <tr><td>2</td><td>Ocorrências e índice</td><td>Registro, filtro, exclusão e cálculo do índice de segurança</td></tr>
+      <tr><td>3</td><td>Mapa, geolocalização e roteamento</td><td>Visualização em mapa, GPS, busca de endereço e traçado automático</td></tr>
+      <tr><td>4</td><td>Relatórios e permissões</td><td>Contagem por tipo, exportação CSV e moderação</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 Histórico de desenvolvimento (Git)</h3>
+  <p>O código foi construído de forma incremental, com commits descritivos no padrão Conventional Commits e separados por camada, permitindo acompanhar a evolução do projeto. Alguns marcos:</p>
+  <table>
+    <thead><tr><th>Commit</th><th>Entrega</th></tr></thead>
+    <tbody>
+      <tr><td><code>docs</code></td><td>Visão do produto, backlog inicial e definição da arquitetura em camadas.</td></tr>
+      <tr><td><code>feat(domain)</code></td><td>Entidade Usuario e enum PerfilUsuario; depois Rota, Trecho, Ocorrencia e TipoOcorrencia.</td></tr>
+      <tr><td><code>feat(infra)</code></td><td>Repositórios em CSV para usuários, rotas e ocorrências.</td></tr>
+      <tr><td><code>feat(service)</code></td><td>AutenticacaoService com SHA-256; RotaService, OcorrenciaService, RelatorioService e CalculadoraIndice.</td></tr>
+      <tr><td><code>feat(ui)</code></td><td>Menus de console para cadastro, rotas, ocorrências e relatórios.</td></tr>
+      <tr><td><code>feat(web)</code></td><td>Bootstrap do Spring Boot, DTOs, controllers REST e interface com Leaflet, geolocalização e OSRM.</td></tr>
+      <tr><td><code>feat</code></td><td>Registro de ocorrência em qualquer ponto do mapa; navegação com rotas alternativas, desvio automático e botão SOS.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ TESTES ============ -->
+<section>
+  <h2>11. Qualidade e plano de testes</h2>
+  <p>A estratégia de qualidade combina testes automatizados, roteiros manuais e avaliação de usabilidade com participantes reais.</p>
+  <table>
+    <thead><tr><th style="width:120px">Tipo</th><th>Ferramenta</th><th>Meta de cobertura</th></tr></thead>
+    <tbody>
+      <tr><td>Unitário</td><td>JUnit 5</td><td>≥ 80% em <code>service</code> e <code>domain</code></td></tr>
+      <tr><td>BDD</td><td>Cucumber</td><td>Mínimo de 5 cenários Gherkin</td></tr>
+      <tr><td>Manual</td><td>Roteiros documentados</td><td>Mínimo de 5 roteiros com evidências</td></tr>
+      <tr><td>Usabilidade</td><td>Sessões com usuários</td><td>Mínimo de 3 participantes</td></tr>
+    </tbody>
+  </table>
+  <p>O critério de aprovação de cada sprint exige 100% dos testes unitários e cenários BDD passando, a cobertura mínima atingida nas camadas-alvo e todos os roteiros manuais executados com evidência positiva. Riscos como a indisponibilidade do Nominatim/OSRM durante a demonstração são mitigados com rota pré-gravada; a negação de permissão de geolocalização tem como fallback a entrada manual de endereço.</p>
+</section>
+
+<!-- ============ EXECUÇÃO ============ -->
+<section class="nova-pagina">
+  <h2>12. Como executar</h2>
+  <p>Pré-requisitos: JDK 17 e Maven 3.9 ou superior.</p>
+  <pre>mvn package
+java -jar target/safewalk.jar</pre>
+  <p>A aplicação sobe em <code>http://localhost:8080</code>. Para rodar o modo console alternativo, sem o servidor web:</p>
+  <pre>mvn -q compile exec:java -Dexec.mainClass=br.safewalk.App</pre>
+  <p>Os arquivos de dados são criados automaticamente no diretório <code>dados/</code> na primeira execução. O mapa é renderizado pelo Leaflet via CDN, sem necessidade de chave de API ou conta externa.</p>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section>
+  <h2>13. Equipe e divisão de papéis</h2>
+  <table>
+    <thead><tr><th style="width:150px">Integrante</th><th>Papel principal</th></tr></thead>
+    <tbody>
+      <tr><td>Vitor Hugo</td><td>Arquitetura, back-end (Spring Boot) e integração do mapa.</td></tr>
+      <tr><td>Tiago Lucas</td><td>Regras de negócio, serviço de índice de segurança e testes.</td></tr>
+      <tr><td>Arthur Silva</td><td>Front-end, interface do mapa e experiência de navegação.</td></tr>
+      <tr><td>Helder</td><td>Requisitos, documentação, relatórios e exportação de dados.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:9.3pt;color:var(--cinza)">Observação: a divisão de papéis é indicativa; ao longo das sprints os integrantes atuaram de forma colaborativa nas diferentes camadas.</p>
+</section>
+
+<!-- ============ CONCLUSÃO ============ -->
+<section>
+  <h2>14. Conclusão e próximos passos</h2>
+  <p>O SafeWalk atingiu o objetivo central do projeto: oferecer ao pedestre uma forma concreta de comparar a segurança de trajetos a pé, apoiada em dados da comunidade e em uma regra de negócio não-trivial que combina tipo, recência, densidade e horário. A arquitetura em camadas manteve as regras de negócio isoladas da interface e da persistência, permitindo que o sistema evoluísse do console para a web sem reescrever o núcleo.</p>
+  <p>Os próximos passos previstos são a bateria completa de testes automatizados (JUnit 5 e Cucumber), o teste de usabilidade com usuários reais, a substituição do SHA-256 por BCrypt com salt e, no futuro, alertas em tempo real e integração real do botão de emergência com envio de mensagem.</p>
+  <div class="destaque" style="text-align:center">
+    <strong>O Google Maps te leva mais rápido. O SafeWalk te leva mais seguro.</strong>
+  </div>
+
+  <div class="rodape-doc">
+    SafeWalk · Relatório do projeto · Disciplina de Gestão e Qualidade de Software · Novembro de 2026
+  </div>
+</section>
+
+</body>
+</html>
