@@ -1,0 +1,9 @@
+# RT04 - Validacao: login duplicado
+Executado em: 2026-11-29 22:11:21
+
+## POST /api/cadastro reutilizando login 'teste01' (ja criado no RT01)
+HTTP/1.1 400 
+{"mensagem":"login ja existe"}
+
+RESULTADO ESPERADO: HTTP 400 com mensagem 'login ja existe'.
+STATUS: PASSOU

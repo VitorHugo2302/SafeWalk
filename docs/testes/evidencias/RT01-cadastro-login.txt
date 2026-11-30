@@ -1,0 +1,15 @@
+# RT01 - Cadastro + login (fluxo principal)
+Executado em: 2026-11-29 22:11:21   |   Ambiente: localhost:8080 (jar safewalk)
+
+## Passo 1 - POST /api/cadastro {login:teste01, senha:1234, nome:Teste}
+$ curl -s -i -X POST /api/cadastro -d {"login":"teste01","senha":"1234","nome":"Teste"}
+HTTP/1.1 200 
+{"login":"teste01","nome":"Teste","perfil":"COMUM","criadoEm":"2026-11-29"}
+
+## Passo 2 - POST /api/login {login:teste01, senha:1234}
+HTTP/1.1 200 
+Set-Cookie: JSESSIONID=5456D700676DB27E52C6055E9FE79767; Path=/; HttpOnly
+{"login":"teste01","nome":"Teste","perfil":"COMUM","criadoEm":"2026-11-29"}
+
+RESULTADO ESPERADO: cadastro HTTP 200 com usuario; login HTTP 200 e sessao iniciada.
+STATUS: PASSOU

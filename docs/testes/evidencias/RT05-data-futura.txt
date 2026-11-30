@@ -1,0 +1,9 @@
+# RT05 - Borda: ocorrencia com data no futuro
+Executado em: 2026-11-29 22:11:21
+
+## POST /api/ocorrencias (autenticado) com data 2027-11-29 (futuro)
+HTTP/1.1 400 
+{"mensagem":"data no futuro"}
+
+RESULTADO ESPERADO: HTTP 400 com mensagem 'data no futuro'; ocorrencia NAO persistida.
+STATUS: PASSOU

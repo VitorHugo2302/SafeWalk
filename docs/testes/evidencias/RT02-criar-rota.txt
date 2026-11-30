@@ -1,0 +1,9 @@
+# RT02 - Criar rota com trechos (fluxo principal)
+Executado em: 2026-11-29 22:11:21
+
+## POST /api/rotas (autenticado) com 2 trechos
+HTTP/1.1 200 
+{"id":"e76477ab","dono":"teste01","nome":"Rota do Trabalho","trechos":[{"id":"abbb08","nomeVia":"Rua A","bairro":"Centro","distanciaKm":0.8,"lat":-19.92,"lng":-43.94},{"id":"d6dcaf","nomeVia":"Av B","bairro":"Savassi","distanciaKm":1.2,"lat":-19.93,"lng":-43.93}],"horarioPrevisto":"08:00:00"}
+
+RESULTADO ESPERADO: HTTP 200, rota criada com os 2 trechos e distancia total 2.0 km.
+STATUS: PASSOU

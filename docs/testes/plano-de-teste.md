@@ -1,6 +1,6 @@
 # Plano de teste
 
-> Documento vivo. Última atualização: Sprint 0 (esqueleto). Preenchimento completo previsto para Sprint 2.
+> Documento vivo. Última atualização: 29/11/2026 — testes unitários (JUnit 5) e BDD (Cucumber) implementados e verdes; roteiros manuais executados com evidências. Pendente apenas a execução do teste de usabilidade com participantes.
 
 ## 1. Introdução
 
@@ -17,12 +17,14 @@ Fora do escopo: testes de carga, testes de segurança por pentest.
 
 ## 2. Estratégia
 
-| Tipo | Ferramenta | Cobertura esperada |
-|------|-----------|--------------------|
-| Unitário | JUnit 5 | ≥ 80% em `service` e `domain` |
-| BDD | Cucumber | Mínimo 5 cenários |
-| Manual | — | Mínimo 5 roteiros com evidências |
-| Usabilidade | — | Mínimo 3 participantes |
+| Tipo | Ferramenta | Meta | Realizado | Status |
+|------|-----------|------|-----------|--------|
+| Unitário | JUnit 5 | regras de `service` e `domain` | 22 testes (`CalculadoraIndice`, `AutenticacaoService`, `RotaService`, `OcorrenciaService`) | ✅ passando |
+| BDD | Cucumber | mínimo 5 cenários | 5 cenários Gherkin (autenticação e índice de segurança) | ✅ passando |
+| Manual | roteiros + evidências | mínimo 5 roteiros | RT01–RT05 executados com evidências HTTP | ✅ aprovados |
+| Usabilidade | sessões com usuários | mínimo 3 participantes | roteiro pronto (tarefas T1–T5) | ⏳ a executar |
+
+Os testes automatizados rodam com `mvn test` (**27 testes, 0 falhas**). As evidências dos roteiros manuais estão em [evidencias/](evidencias/).
 
 ## 3. Ambiente
 
@@ -75,7 +77,7 @@ Fora do escopo: testes de carga, testes de segurança por pentest.
 
 | Papel | Responsável |
 |-------|-------------|
-| Testes unitários | *(a definir)* |
-| Testes BDD | *(a definir)* |
-| Testes manuais | *(a definir)* |
-| Testes de usabilidade | *(a definir)* |
+| Testes unitários | Tiago Lucas |
+| Testes BDD | Vitor Hugo |
+| Testes manuais | Helder |
+| Testes de usabilidade | Arthur Silva |

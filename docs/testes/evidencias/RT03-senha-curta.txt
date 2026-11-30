@@ -1,0 +1,9 @@
+# RT03 - Validacao: senha curta demais
+Executado em: 2026-11-29 22:11:21
+
+## POST /api/cadastro com senha de 2 caracteres
+HTTP/1.1 400 
+{"mensagem":"senha curta demais"}
+
+RESULTADO ESPERADO: HTTP 400 com mensagem 'senha curta demais'; conta NAO criada.
+STATUS: PASSOU
